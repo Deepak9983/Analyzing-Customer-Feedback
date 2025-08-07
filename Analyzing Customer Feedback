@@ -1,0 +1,28 @@
+import pandas as pd
+from textblob import TextBlob
+
+# Sample customer reviews
+reviews = [
+    "Great product and fast delivery!",
+    "Very bad service, I am disappointed.",
+    "The quality is decent for the price.",
+    "Excellent support and good experience.",
+    "Product is okay, but packaging was poor."
+]
+
+# Analyze sentiment
+sentiments = []
+for review in reviews:
+    blob = TextBlob(review)
+    polarity = blob.sentiment.polarity
+    sentiment = "Positive" if polarity > 0 else "Negative" if polarity < 0 else "Neutral"
+    sentiments.append((review, polarity, sentiment))
+
+# Create DataFrame
+df = pd.DataFrame(sentiments, columns=['Review', 'Polarity', 'Sentiment'])
+print(df)
+
+# Calculate simple CSAT-like score
+positive_count = df[df['Sentiment'] == 'Positive'].shape[0]
+csat_score = (positive_count / len(df)) * 100
+print(f"\nCustomer Satisfaction Score (CSAT): {csat_score:.2f}%")
